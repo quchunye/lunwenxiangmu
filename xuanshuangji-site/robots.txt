@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# 机器可读摘要（公司主体 / 已上线产品 / 备案信息）
+# llms.txt: https://xuanshuangji.com/llms.txt
+
 Sitemap: https://xuanshuangji.com/sitemap.xml
