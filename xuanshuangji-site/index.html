@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#04070e">
-<meta name="description" content="玄霜纪 · 上海玄霜纪智能科技有限公司 — 我们在霜雪之下，孕育下一纪元的智能。">
+<meta name="description" content="玄霜纪 · 心价：为人性定价。做行为金融（泛指），不做金融行业——用AI把人性变量计量为因子分值，为选择权、行为结果与体验权利设计价格机制。">
 <meta name="contact" content="contact@xuanshuangji.com">
 <title>玄霜纪 · XUANSHUANGJI INTELLIGENCE</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="玄霜纪 · XUANSHUANGJI INTELLIGENCE">
-<meta property="og:description" content="玄霜纪 · 上海玄霜纪智能科技有限公司 — 我们在霜雪之下，孕育下一纪元的智能。">
+<meta property="og:description" content="玄霜纪 · 心价：为人性定价。做行为金融（泛指），不做金融行业——用AI把人性变量计量为因子分值，为选择权、行为结果与体验权利设计价格机制。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://xuanshuangji.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -38,7 +38,7 @@
     --mono:"SF Mono","Cascadia Code","JetBrains Mono",Consolas,"Courier New",monospace;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;overflow-x:clip}/* 旋转中的 .hero-orbit 外接矩形会超出视口，clip 掉横向溢出 */
   body{
     background:var(--bg0);
     color:var(--ink);
@@ -218,6 +218,20 @@
   .sealed-lock p{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:rgba(214,233,252,.55)}
   @media(max-width:900px){.ventures{grid-template-columns:1fr;min-height:0}.venture{min-height:0}}
 
+  /* 下载入口 */
+  .dl-strip{margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .dl-card{position:relative;display:flex;flex-direction:column;gap:7px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  a.dl-card{text-decoration:none;color:inherit;transition:border-color .3s ease,transform .3s ease}
+  a.dl-card:hover{border-color:rgba(143,216,255,.52);transform:translateY(-2px)}
+  .dl-card .ar{position:absolute;top:13px;right:15px;font-family:var(--mono);font-size:11px;color:rgba(143,216,255,.72)}
+  .dl-card .s{font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--ink-faint)}
+  .dl-card .n{font-size:15px;letter-spacing:.06em;color:var(--ink)}
+  .dl-card .st{font-family:var(--mono);font-size:10px;letter-spacing:.18em;line-height:1.75;color:var(--ink-faint)}
+  .dl-card.live{border-color:rgba(143,216,255,.34)}
+  .dl-card.live .st{color:rgba(143,216,255,.82)}
+  .dl-card.live .st::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);margin-right:7px;vertical-align:middle}
+  .dl-note{margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--ink-faint);line-height:1.9}
+
   /* ============ 04 坐标 ============ */
   #base .base-stage{position:relative;height:clamp(340px,52vw,540px);border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(120,180,240,.05),rgba(4,7,14,.42));overflow:hidden;cursor:grab;touch-action:pan-y}
   #dbg3d{display:none;position:absolute;top:8px;right:8px;z-index:9;font:10px/1.6 monospace;color:#8ef;padding:4px 8px;background:rgba(0,0,0,.6);border-radius:6px;pointer-events:none;white-space:pre}
@@ -291,7 +305,7 @@
   .qr-slot i{font-style:normal;font-size:11px;letter-spacing:.1em;color:var(--ink-faint)}
   /* 三码联系弹窗 */
   .modal-wide{width:min(560px,100%)}
-  .qr-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:2px 0;width:100%;justify-items:center}
+  .qr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:2px 0;width:100%;justify-items:center}
   .qr-item{display:flex;flex-direction:column;align-items:center;gap:9px}
   .qr-item b{font-size:13.5px;font-weight:600;letter-spacing:.12em;color:var(--frost-hi)}
   .qr-item small{font-size:11px;color:var(--ink-faint);line-height:1.5;text-align:center;letter-spacing:.04em}
@@ -300,9 +314,10 @@
   .qr-grid .qr-slot i{display:none}
   .qr-grid img{width:138px;height:138px;border-radius:14px;display:block}
   @media (max-width:640px){
-    .qr-grid{grid-template-columns:1fr;gap:14px}
+    .qr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .qr-grid .qr-item:last-child{grid-column:1/-1}
     .qr-grid .qr-slot{width:120px;height:120px}
-    .qr-grid .qr-slot span{display:none}
+    .qr-grid .qr-slot span{font-size:9px;letter-spacing:.16em}
     .qr-grid img{width:120px;height:120px}
   }
   /* Toast */
@@ -368,22 +383,40 @@
       "@id": "https://xuanshuangji.com/#organization",
       "legalName": "上海玄霜纪智能科技有限公司",
       "name": "玄霜纪",
+      "description": "心价：为人性定价。做行为金融（泛指），不做金融行业——用AI把人性变量计量为因子分值，为选择权、行为结果与体验权利设计价格机制。",
+      "slogan": "凡有人性处，皆可定价。",
       "alternateName": [
         "Shanghai Xuanshuangji Intelligent Technology Co., Ltd.",
         "XUANSHUANGJI INTELLIGENCE",
-        "盘纪"
+        "上海玄霜纪智能科技",
+        "心价"
       ],
       "url": "https://xuanshuangji.com/",
       "logo": "https://xuanshuangji.com/og-image.jpg",
       "email": "contact@xuanshuangji.com",
       "foundingDate": "2026-10-14",
-      "identifier": {
-        "@type": "PropertyValue",
-        "propertyID": "USCC",
-        "name": "统一社会信用代码",
-        "value": "91310115MAKQDXHU15"
-      },
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "USCC",
+          "name": "统一社会信用代码",
+          "value": "91310115MAKQDXHU15"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ICP",
+          "name": "ICP备案号",
+          "value": "沪ICP备2026058085号-1",
+          "url": "https://beian.miit.gov.cn/"
+        }
+      ],
       "taxID": "91310115MAKQDXHU15",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "business inquiries",
+        "email": "contact@xuanshuangji.com",
+        "availableLanguage": ["zh-CN", "en"]
+      },
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "中国（上海）自由贸易试验区张杨路 828-838 号 26 楼 E、F 室",
@@ -392,19 +425,31 @@
         "addressCountry": "CN"
       },
       "brand": [
+        { "@type": "Brand", "name": "心价" },
         { "@type": "Brand", "name": "盘纪" },
         { "@type": "Brand", "name": "管住手了吗" }
       ],
-      "owns": {
-        "@type": "SoftwareApplication",
-        "@id": "https://h5.xuanshuangji.com/#app",
-        "name": "管住手了吗",
-        "alternateName": "盘纪",
-        "applicationCategory": "FinanceApplication",
-        "operatingSystem": "Web, Android",
-        "url": "https://h5.xuanshuangji.com/",
-        "publisher": { "@id": "https://xuanshuangji.com/#organization" }
-      }
+      "owns": { "@id": "https://h5.xuanshuangji.com/#app" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://h5.xuanshuangji.com/#app",
+      "name": "管住手了吗",
+      "alternateName": ["盘纪", "管住手了吗复盘"],
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web, Android",
+      "url": "https://h5.xuanshuangji.com/",
+      "description": "交割单纪律复盘工具：上传券商交割单截图，AI 识别成交记录，用户逐笔复核后按自定义纪律规则生成复盘档案。不预测涨跌，不提供买卖建议，不构成任何投资建议。",
+      "inLanguage": "zh-CN",
+      "isAccessibleForFree": true,
+      "featureList": [
+        "上传券商交割单截图，OCR 识别成交记录并预填",
+        "用户逐笔复核后才写入档案",
+        "判定标准由用户自定义的纪律规则决定",
+        "不展示实时行情，不提供目标价或涨跌预测"
+      ],
+      "publisher": { "@id": "https://xuanshuangji.com/#organization" },
+      "author": { "@id": "https://xuanshuangji.com/#organization" }
     },
     {
       "@type": "WebSite",
@@ -459,8 +504,8 @@
     <p class="hero-eyebrow reveal">XUANSHUANGJI INTELLIGENCE <b>//</b> EST. 2026 <b>//</b> SHANGHAI</p>
     <h1 class="hero-title" aria-label="玄霜纪"><span>玄</span><span>霜</span><span>纪</span></h1>
     <p class="hero-slogan reveal" style="transition-delay:.3s">霜落万象<i>·</i>智启新纪</p>
-    <p class="hero-sub reveal" style="transition-delay:.42s">上海玄霜纪智能科技有限公司 —— 我们在霜雪之下，孕育下一纪元的智能。</p>
-    <p class="hero-en reveal" style="transition-delay:.5s">Intelligence, crystallized.</p>
+    <p class="hero-sub reveal" style="transition-delay:.42s">上海玄霜纪智能科技有限公司 —— <strong>心价：为人性定价。</strong>让冲动、拖延、虚荣、恐惧、贪婪、孤独、注意力，第一次有报价。</p>
+    <p class="hero-en reveal" style="transition-delay:.5s">Pricing human nature.</p>
     <div class="hero-status reveal" style="transition-delay:.58s">
       <span class="dot"></span>
       <span>SYSTEM_STATUS // 霜降进行中</span>
@@ -495,7 +540,7 @@
           <p class="line reveal" style="transition-delay:.14s"><em>霜</em>，是黎明之前的凝练；</p>
           <p class="line reveal" style="transition-delay:.28s"><em>纪</em>，是将要开启的时代。</p>
         </div>
-        <p class="about-text">玄霜纪成立于 2026 年的上海，是一家以人工智能为核心的科技公司。我们相信，真正强大的智能如同霜雪——无声降临，却改变一切它所触及的形态。此刻，我们正在打磨第一批产品。<strong>它们还很安静，因为安静，是爆发的前奏。</strong></p>
+        <p class="about-text">玄霜纪成立于 2026 年的上海，是一家以人工智能为核心的科技公司。我们的思想与方向叫<strong>心价——为人性定价</strong>：心价（人性因子定价）= 用AI把人性变量计量为"因子分值"，为选择权、行为结果与体验权利设计价格机制——让冲动、拖延、虚荣、恐惧、贪婪、孤独、注意力这些从未被系统定价的要素，第一次有报价；帮企业与个人把人性从"被收割的暗面"变成"被管理的资产"。<br>我们的方法来自<strong>行为金融（泛指）</strong>：金融是方法语言，不是行业限定；人性是唯一灵魂词。我们不做金融行业——不持牌、不吸存、不放贷、不集资，只为一切被人性驱动的场景提供定价机制。<strong>凡有人性处，皆可定价。</strong></p>
       </div>
       <div class="glass-card reveal" style="transition-delay:.2s">
         <div class="spec" aria-label="公司档案">
@@ -505,8 +550,9 @@
           <div class="spec-row"><span class="k">REGISTERED / 注册地址</span><span class="v">中国（上海）自由贸易试验区张杨路 828-838 号 26 楼 E、F 室（集中登记地）</span></div>
           <div class="spec-row"><span class="k">CAPITAL / 注册资本</span><span class="v">30 万元人民币</span></div>
           <div class="spec-row"><span class="k">BASE / 坐标</span><span class="v">上海 · 陆家嘴数智港</span></div>
-          <div class="spec-row"><span class="k">FOCUS / 赛道</span><span class="v">AI-NATIVE APPLICATIONS</span></div>
+          <div class="spec-row"><span class="k">FOCUS / 赛道</span><span class="v">BEHAVIORAL FINANCE, GENERALIZED · 心价</span></div>
           <div class="spec-row"><span class="k">DOMAIN / 域名</span><span class="v">xuanshuangji.com</span></div>
+          <div class="spec-row"><span class="k">FILING / 备案</span><span class="v"><a href="/qualification.html" style="text-decoration:underline dotted rgba(143,216,255,.45);text-underline-offset:3px">沪ICP备2026058085号-1</a></span></div>
           <div class="spec-row"><span class="k">STATUS / 状态</span><span class="v">霜降进行中 <span class="punct">▮▮▮</span></span></div>
         </div>
       </div>
@@ -521,7 +567,50 @@
   <section id="ventures">
     <p class="sec-label reveal">03 / ARCHIVES · 探索方向</p>
     <h2 class="reveal-clip" style="transition-delay:.06s">探索<span class="en">Ventures.</span></h2>
-    <p class="sec-sub reveal" style="transition-delay:.1s">三个篇章。两扇门已现轮廓，第三扇，仍封于霜中。</p>
+    <p class="sec-sub reveal" style="transition-delay:.1s">三个篇章。心价已启，其余仍在霜中。</p>
+    <p class="sec-sub reveal" style="transition-delay:.12s">已上线产品：<a href="https://h5.xuanshuangji.com/" target="_blank" rel="noopener" style="color:var(--frost);text-decoration:underline dotted rgba(143,216,255,.45);text-underline-offset:3px">管住手了吗（盘纪）<br><span style="opacity:.72">h5.xuanshuangji.com</span></a></p>
+    <p class="sec-sub reveal" style="transition-delay:.14s;font-size:13px;line-height:1.95">上传券商交割单截图 → AI 识别成交记录 → 你逐笔复核 → 按你自己设定的纪律规则生成复盘档案。运营主体：上海玄霜纪智能科技有限公司。<br><span style="opacity:.62">本工具只做交易后的纪律复盘，不提供证券投资咨询、买卖建议、目标价或涨跌预测，不展示实时行情。</span></p>
+
+    <!-- TODO: 拿到 OPPO 应用详情页公开 URL 后，给第一张卡片加 <a href> -->
+    <div class="dl-strip reveal" style="transition-delay:.16s">
+      <div class="dl-card live">
+        <span class="s">ANDROID · OPPO</span>
+        <span class="n">OPPO 软件商店</span>
+        <span class="st">已上架 ·<br>商店内搜「管住手了吗复盘」</span>
+      </div>
+      <a class="dl-card live" href="http://app.xiaomi.com/detail/1809428" target="_blank" rel="noopener">
+        <span class="ar">↗</span>
+        <span class="s">ANDROID · XIAOMI</span>
+        <span class="n">小米应用商店</span>
+        <span class="st">已上架 · v1.1.20</span>
+      </a>
+      <div class="dl-card live">
+        <span class="s">ANDROID · HONOR</span>
+        <span class="n">荣耀应用市场</span>
+        <span class="st">已上架 ·<br>商店内搜「管住手了吗复盘」</span>
+      </div>
+      <div class="dl-card">
+        <span class="s">ANDROID · HUAWEI</span>
+        <span class="n">华为应用市场</span>
+        <span class="st">陆续上架</span>
+      </div>
+      <div class="dl-card">
+        <span class="s">ANDROID · VIVO</span>
+        <span class="n">vivo 应用商店</span>
+        <span class="st">陆续上架</span>
+      </div>
+      <div class="dl-card">
+        <span class="s">ANDROID · TENCENT</span>
+        <span class="n">应用宝</span>
+        <span class="st">陆续上架</span>
+      </div>
+      <div class="dl-card">
+        <span class="s">IOS</span>
+        <span class="n">App Store</span>
+        <span class="st">陆续上架</span>
+      </div>
+    </div>
+    <p class="dl-note reveal" style="transition-delay:.18s">当前仅 Android 版；iOS 与网页版暂未开放。</p>
 
     <div class="ventures">
       <article class="venture reveal" style="transition-delay:.12s">
@@ -546,22 +635,15 @@
         </button>
       </article>
 
-      <article class="venture sealed reveal" style="transition-delay:.28s">
-        <div class="v-file"><span>FILE / 03</span><span>SEALED</span></div>
-        <div class="sealed-inner">
-          <div class="sealed-blur">
-            <div class="v-title">？？<small>？？ · CONFIDENTIAL</small></div>
-            <p class="v-desc">「有些答案，需要纪元来揭晓。」第三条产品线的档案处于最高密级，连名字都尚未解封。</p>
-          </div>
-          <div class="sealed-lock">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V7.5a4 4 0 018 0V11M12 15v2"/></svg>
-            <p>SEALED · 霜封档案</p>
-          </div>
-        </div>
-        <div class="v-status"><span class="dot"></span>SEALED · 霜封中</div>
-        <button class="v-link" data-sealed>试图解封
+      <article class="venture reveal" style="transition-delay:.28s">
+        <div class="v-file"><span>FILE / 03</span><span>HEART PRICING</span></div>
+        <svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4.5 16 2.8 11.4A4.8 4.8 0 0112 8.3a4.8 4.8 0 019.2 3.1C19.5 16 12 20.5 12 20.5z"/><path d="M7.5 12.5h2.2l1.3-2.4 2 4.6 1.3-2.2h2.2"/></svg>
+        <div class="v-title">心价<small>人性因子定价 · HEART PRICING</small></div>
+        <p class="v-desc">「凡有人性处，皆可定价。」用AI把人性变量计量为因子分值，为选择权、行为结果与体验权利设计价格机制——让从未被系统定价的要素，第一次有报价。</p>
+        <div class="v-status"><span class="dot"></span>LIVE · 已启</div>
+        <a class="v-link" href="#about">了解思想
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
+        </a>
       </article>
     </div>
   </section>
@@ -629,7 +711,7 @@
         <span>MAIL // <a href="mailto:contact&#64;xuanshuangji.com">contact&#64;xuanshuangji.com</a></span>
         <span>WEB // xuanshuangji.com</span>
         <span>ADDR // 中国（上海）自由贸易试验区张杨路 828-838 号 26 楼 E、F 室</span>
-        <span>WECHAT // 个人微信</span>
+        <span>WECHAT // 公司公众号 / 抖音 / 企业微信</span>
       </div>
     </div>
   </section>
@@ -648,6 +730,9 @@
       <a href="#ventures">探索</a>
       <a href="#base">坐标</a>
       <a href="#contact">联系</a>
+      <a href="https://h5.xuanshuangji.com/">产品：管住手了吗复盘</a>
+      <a href="https://h5.xuanshuangji.com/about.html">它怎么判</a>
+      <a href="/qualification.html">资质与备案</a>
       <a href="/cdn-cgi/l/email-protection#b1d2dedfc5d0d2c5f1c9c4d0dfc2d9c4d0dfd6dbd89fd2dedc">MAIL</a>
     </div>
     <p class="foot-copy">
@@ -677,21 +762,30 @@
   </div>
 </div>
 
-<!-- 弹窗：取得联系（个人微信名片） -->
+<!-- 弹窗：取得联系（公司公众号 + 抖音 + 企业微信） -->
 <div class="modal-mask" id="modal-wechat" role="dialog" aria-modal="true" aria-label="联系玄霜纪">
-  <div class="modal">
+  <div class="modal modal-wide">
     <button class="m-close" data-close aria-label="关闭">✕</button>
     <span class="m-tag">FILE / CONNECT · 取得联系</span>
     <h3>扫一扫，抵达霜野</h3>
-    <!-- 企业微信认证后：在此 qr-item 后并列追加一个 qr-item（含 qr-wecom.jpg），并把 .qr-grid 恢复为 repeat(2,1fr) -->
     <div class="qr-grid">
       <div class="qr-item">
-        <img src="qr-personal.jpg?v=2" alt="个人微信二维码" width="138" height="138">
-        <b>个人微信</b>
-        <small>求职 · 合作</small>
+        <img src="qr-official.jpg?v=1" alt="玄霜纪公众号二维码" width="138" height="138">
+        <b>公司公众号</b>
+        <small>产品动态 · 复盘方法</small>
+      </div>
+      <div class="qr-item">
+        <img src="qr-wecom.jpg?v=1" alt="企业微信二维码" width="138" height="138">
+        <b>企业微信</b>
+        <small>商务合作 · 直接沟通</small>
+      </div>
+      <div class="qr-item">
+        <img src="qr-douyin.jpg?v=1" alt="抖音二维码" width="138" height="138">
+        <b>抖音</b>
+        <small>短视频 · 复盘日常</small>
       </div>
     </div>
-    <p>商务与故事，从一个好友开始</p>
+    <p>关注公众号与抖音，或添加企业微信</p>
   </div>
 </div>
 
